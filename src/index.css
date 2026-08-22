@@ -1,0 +1,141 @@
+/* @import url() FONT IMPORTS MUST ALWAYS BE AT THE VERY TOP OF THIS FILE, ABOVE THE TAILWIND IMPORTS — DO NOT DELETE THIS COMMENT */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* CRITICAL: THE FOLLOWING TAILWIND IMPORTS MUST NEVER BE DELETED OR REORDERED — DO NOT DELETE THIS COMMENT */
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+/* END TAILWIND IMPORTS — ALL OTHER CSS MUST GO BELOW THIS LINE */
+
+:root {
+  color-scheme: dark;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+}
+body {
+  background-color: #08090b;
+  color: #f4f4f5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+::selection {
+  background: rgba(232, 135, 60, 0.28);
+  color: #fff;
+}
+:focus-visible {
+  outline: 2px solid #f0a868;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #08090b;
+}
+::-webkit-scrollbar-thumb {
+  background: #232630;
+  border-radius: 999px;
+  border: 3px solid #08090b;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #333743;
+}
+.glass {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.015));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+.grid-field {
+  background-image: linear-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+/* ---------------------------------------------------------------------- */
+/* Ambient fog: soft cinematic mist drifting behind all page content.     */
+/* Purely decorative — each layer is a huge, heavily blurred radial glow  */
+/* that slowly drifts, breathes in scale, and pulses in opacity.          */
+/* ---------------------------------------------------------------------- */
+.fog-field {
+  position: fixed;
+  inset: -20%;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.fog-layer {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform, opacity;
+  transform: translate3d(0, 0, 0);
+  /* Soft blur is layered with a radial gradient fill so the edge fades to
+     nothing well inside the blur radius — this avoids a visible circular
+     silhouette and reads as loose atmospheric haze rather than a "blob". */
+  filter: blur(80px);
+}
+@media (min-width: 768px) {
+  .fog-layer {
+    filter: blur(120px);
+  }
+}
+
+/* Five independent drift paths — different durations and displacement so
+   the layers never fall into a visible unison ("breathing together"
+   reads as an obvious pattern; slightly-mismatched cycles do not). */
+@keyframes fog-drift-1 {
+  0% { transform: translate3d(-4%, -2%, 0) scale(1); opacity: 0.55; }
+  50% { transform: translate3d(4%, 3%, 0) scale(1.1); opacity: 0.85; }
+  100% { transform: translate3d(-4%, -2%, 0) scale(1); opacity: 0.55; }
+}
+@keyframes fog-drift-2 {
+  0% { transform: translate3d(3%, 2%, 0) scale(1.05); opacity: 0.7; }
+  50% { transform: translate3d(-5%, -3%, 0) scale(0.96); opacity: 0.45; }
+  100% { transform: translate3d(3%, 2%, 0) scale(1.05); opacity: 0.7; }
+}
+@keyframes fog-drift-3 {
+  0% { transform: translate3d(-2%, 4%, 0) scale(1); opacity: 0.6; }
+  50% { transform: translate3d(3%, -4%, 0) scale(1.12); opacity: 0.9; }
+  100% { transform: translate3d(-2%, 4%, 0) scale(1); opacity: 0.6; }
+}
+@keyframes fog-drift-4 {
+  0% { transform: translate3d(4%, -3%, 0) scale(1.04); opacity: 0.5; }
+  50% { transform: translate3d(-3%, 3%, 0) scale(0.94); opacity: 0.8; }
+  100% { transform: translate3d(4%, -3%, 0) scale(1.04); opacity: 0.5; }
+}
+@keyframes fog-drift-5 {
+  0% { transform: translate3d(-3%, -3%, 0) scale(1); opacity: 0.65; }
+  50% { transform: translate3d(5%, 2%, 0) scale(1.08); opacity: 0.4; }
+  100% { transform: translate3d(-3%, -3%, 0) scale(1); opacity: 0.65; }
+}
+
+.fog-layer--1 { animation: fog-drift-1 32s ease-in-out infinite; }
+.fog-layer--2 { animation: fog-drift-2 26s ease-in-out infinite; }
+.fog-layer--3 { animation: fog-drift-3 38s ease-in-out infinite; }
+.fog-layer--4 { animation: fog-drift-4 24s ease-in-out infinite; }
+.fog-layer--5 { animation: fog-drift-5 40s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  /* Freeze fog on a calm, fully-legible frame instead of relying on the
+     near-zero-duration rule above, which can still read as a flash. */
+  .fog-layer {
+    animation: none !important;
+    opacity: 0.6 !important;
+    transform: none !important;
+  }
+}
