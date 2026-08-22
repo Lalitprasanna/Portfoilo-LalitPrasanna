@@ -14,7 +14,7 @@ export const personal = {
   phone: '+91 6383942499',
   linkedin: 'https://www.linkedin.com/in/lalitprasanna-gnanasekaran/',
   github: 'https://github.com/Lalitprasanna',
-  resume: '/resume/Lalit-Prasanna-Resume.pdf',
+  resume: `${import.meta.env.BASE_URL}resume/Lalit-Prasanna-Resume.pdf`,
   location: 'Chennai, India',
   availability: {
     show: true,
