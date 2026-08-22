@@ -61,6 +61,7 @@ export const skillGroups: SkillGroup[] = [
   { name: 'Maven', context: 'Build and dependency management for the Spring Boot projects.' },
   { name: 'Postman', context: 'API testing for the Leave Management System REST endpoints.' },
   { name: 'IntelliJ IDEA', context: 'Primary IDE for Java and Spring Boot development.' },
+  { name: 'Eclipse', context: 'IDE used for Java and Spring Boot development.' },
   { name: 'VS Code', context: 'Editor used for frontend development.' }]
 
 }];
