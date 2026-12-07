@@ -1,6 +1,5 @@
 export type Skill = {
   name: string;
-  /** Where this technology appears in the resume-backed project experience. */
   context: string;
 };
 
@@ -11,61 +10,81 @@ export type SkillGroup = {
 };
 
 export const skillGroups: SkillGroup[] = [
-{
-  id: 'languages',
-  title: 'Languages',
-  skills: [
-  { name: 'Java', context: 'Primary language for both full-stack projects, including all Spring Boot service and entity layers.' },
-  { name: 'JavaScript', context: 'Used across the React frontend of the Employee Leave Management System.' },
-  { name: 'Python', context: 'Studied through coursework and the NPTEL Joy of Computing Using Python certification.' },
-  { name: 'SQL', context: 'Schema design and queries against the normalized MySQL databases in both projects.' },
-  { name: 'C', context: 'Foundation language from Computer Science Engineering coursework.' }]
-
-},
-{
-  id: 'backend',
-  title: 'Backend',
-  skills: [
-  { name: 'Spring Boot', context: 'Application backbone for the Leave Management System and Kovira Heritage RMS.' },
-  { name: 'Spring Security', context: 'JWT authentication and role-based authorization for Admin, Employee, Cashier and Buyer roles.' },
-  { name: 'Spring Data JPA', context: 'Repository layer and database transaction handling in Kovira Heritage RMS.' },
-  { name: 'Hibernate', context: 'ORM mapping between Java entities and the MySQL schema in the Leave Management System.' },
-  { name: 'RESTful APIs', context: 'Leave application, approval, rejection and balance endpoints, tested with Postman.' }]
-
-},
-{
-  id: 'frontend',
-  title: 'Frontend',
-  skills: [
-  { name: 'React.js', context: 'Responsive frontend of the Employee Leave Management System, integrated with backend APIs.' },
-  { name: 'HTML5', context: 'Semantic markup across both project interfaces.' },
-  { name: 'CSS3', context: 'Layout and styling foundation used throughout project UIs.' },
-  { name: 'Bootstrap', context: 'Component styling used in project interfaces.' },
-  { name: 'Tailwind CSS', context: 'Utility-first styling — including this portfolio.' },
-  { name: 'Thymeleaf', context: 'Server-rendered views for Kovira Heritage RMS.' }]
-
-},
-{
-  id: 'database',
-  title: 'Database',
-  skills: [
-  { name: 'MySQL', context: 'Normalized schema design and persistence layer for both full-stack projects.' }]
-
-},
-{
-  id: 'tools',
-  title: 'Tools',
-  skills: [
-  { name: 'Git', context: 'Version control and source management for project work.' },
-  { name: 'GitHub', context: 'Repository hosting for both full-stack projects.' },
-  { name: 'Maven', context: 'Build and dependency management for the Spring Boot projects.' },
-  { name: 'Postman', context: 'API testing for the Leave Management System REST endpoints.' },
-  { name: 'IntelliJ IDEA', context: 'Primary IDE for Java and Spring Boot development.' },
-  { name: 'Eclipse', context: 'IDE used for Java and Spring Boot development.' },
-  { name: 'VS Code', context: 'Editor used for frontend development.' }]
-
-}];
-
+  {
+    id: 'languages',
+    title: 'Programming Languages',
+    skills: [
+      { name: 'Java', context: 'Primary programming language used for backend development, microservices, business logic and application development.' },
+      { name: 'JavaScript', context: 'Used for React.js frontend development and integrating frontend applications with REST APIs.' },
+      { name: 'SQL', context: 'Used for database queries, relational data management and schema operations.' },
+      { name: 'Python', context: 'Knowledge of Python programming, problem-solving and Data Structures and Algorithms.' },
+      { name: 'C', context: 'Programming fundamentals and problem-solving.' },
+      { name: 'PHP', context: 'Additional programming language included in technical skill set.' }
+    ]
+  },
+  {
+    id: 'core-java',
+    title: 'Core Java & Fundamentals',
+    skills: [
+      { name: 'Object-Oriented Programming', context: 'Encapsulation, inheritance, polymorphism and abstraction.' },
+      { name: 'Collections Framework', context: 'Working with Java collections for efficient data management.' },
+      { name: 'Exception Handling', context: 'Managing application errors and implementing exception-handling mechanisms.' },
+      { name: 'Multithreading', context: 'Understanding concurrent execution and Java thread management.' },
+      { name: 'Data Structures & Algorithms', context: 'Problem-solving, algorithmic thinking and coding practice.' },
+      { name: 'JDBC', context: 'Java database connectivity and relational database operations.' },
+      { name: 'Java 8+', context: 'Modern Java programming features and language fundamentals.' }
+    ]
+  },
+  {
+    id: 'backend',
+    title: 'Backend Development',
+    skills: [
+      { name: 'Spring Framework', context: 'Java application development using the Spring ecosystem.' },
+      { name: 'Spring Boot', context: 'Built backend applications and REST APIs for multiple projects.' },
+      { name: 'Spring Security', context: 'Implemented JWT authentication and role-based authorization.' },
+      { name: 'Spring Data JPA', context: 'Database persistence and repository management.' },
+      { name: 'Hibernate ORM', context: 'Object-relational mapping between Java entities and relational databases.' },
+      { name: 'Microservices', context: 'Designed a multi-service food ordering platform with separate authentication, restaurant, order and payment services.' },
+      { name: 'Spring Cloud Gateway', context: 'API Gateway implementation for routing requests across microservices.' },
+      { name: 'OpenFeign', context: 'Inter-service communication between backend microservices.' },
+      { name: 'RESTful APIs', context: 'Designed and integrated REST APIs for application functionality.' },
+      { name: 'JWT Authentication', context: 'Token-based authentication and authorization for customer and manager roles.' }
+    ]
+  },
+  {
+    id: 'frontend',
+    title: 'Frontend Development',
+    skills: [
+      { name: 'React.js', context: 'Developed frontend interfaces and integrated them with Spring Boot backend APIs.' },
+      { name: 'HTML5', context: 'Semantic markup and frontend application structure.' },
+      { name: 'CSS3', context: 'Responsive layouts and frontend styling.' },
+      { name: 'Tailwind CSS', context: 'Utility-first CSS styling for web interfaces.' },
+      { name: 'Bootstrap', context: 'Responsive UI components and frontend layouts.' },
+      { name: 'Thymeleaf', context: 'Server-side rendering for Java web applications.' }
+    ]
+  },
+  {
+    id: 'database',
+    title: 'Databases',
+    skills: [
+      { name: 'MySQL', context: 'Database design, relational queries and persistence for Spring Boot applications.' },
+      { name: 'PostgreSQL', context: 'Relational database technology included in technical skill set.' }
+    ]
+  },
+  {
+    id: 'tools',
+    title: 'Tools & Technologies',
+    skills: [
+      { name: 'Docker', context: 'Containerized microservices and application services using Docker Compose.' },
+      { name: 'Maven', context: 'Build automation and dependency management for Java applications.' },
+      { name: 'Git', context: 'Version control and source code management.' },
+      { name: 'GitHub', context: 'Source code hosting and project version management.' },
+      { name: 'Postman', context: 'Testing and debugging REST API endpoints.' },
+      { name: 'IntelliJ IDEA', context: 'Java and Spring Boot application development.' },
+      { name: 'VS Code', context: 'Frontend development and code editing.' }
+    ]
+  }
+];
 
 export type CoreConcept = {
   name: string;
@@ -74,60 +93,61 @@ export type CoreConcept = {
 };
 
 export const coreConcepts: CoreConcept[] = [
-{
-  name: 'Object-Oriented Programming',
-  short: 'OOP',
-  description: 'Encapsulation, inheritance and polymorphism applied through Java entity, service and controller layers.'
-},
-{
-  name: 'Data Structures & Algorithms',
-  short: 'DSA',
-  description: 'Core problem-solving foundation from Computer Science Engineering coursework.'
-},
-{
-  name: 'Database Management Systems',
-  short: 'DBMS',
-  description: 'Normalization and relational modelling applied to the MySQL schemas in both projects.'
-},
-{
-  name: 'Operating Systems',
-  short: 'OS',
-  description: 'Processes, memory and concurrency fundamentals from coursework.'
-},
-{
-  name: 'Computer Networks',
-  short: 'Networks',
-  description: 'Protocol and client-server fundamentals behind REST API communication.'
-},
-{
-  name: 'Clean Code Principles',
-  short: 'Clean Code',
-  description: 'Readable naming, small focused methods and clear layer separation across project code.'
-}];
-
+  {
+    name: 'Object-Oriented Programming',
+    short: 'OOP',
+    description: 'Encapsulation, inheritance, polymorphism and abstraction applied in Java application development.'
+  },
+  {
+    name: 'Data Structures & Algorithms',
+    short: 'DSA',
+    description: 'Problem-solving, algorithmic thinking and efficient data organization.'
+  },
+  {
+    name: 'Database Management Systems',
+    short: 'DBMS',
+    description: 'Relational database design, normalization, SQL queries and data persistence.'
+  },
+  {
+    name: 'Operating Systems',
+    short: 'OS',
+    description: 'Understanding operating system fundamentals, processes, memory and concurrency.'
+  },
+  {
+    name: 'Computer Networks',
+    short: 'Networks',
+    description: 'Client-server communication, networking fundamentals and REST API communication.'
+  },
+  {
+    name: 'Microservices Architecture',
+    short: 'Microservices',
+    description: 'Building independent backend services and integrating them through API Gateway and inter-service communication.'
+  }
+];
 
 export const stackLayers = [
-{
-  id: 'frontend',
-  title: 'Frontend',
-  note: 'Interface layer',
-  items: ['React.js', 'HTML5', 'CSS3', 'Bootstrap', 'Tailwind CSS', 'Thymeleaf']
-},
-{
-  id: 'backend',
-  title: 'Backend',
-  note: 'Application layer',
-  items: ['Java', 'Spring Boot', 'Spring Security', 'REST APIs', 'Hibernate/JPA']
-},
-{
-  id: 'database',
-  title: 'Database',
-  note: 'Persistence layer',
-  items: ['MySQL']
-},
-{
-  id: 'tools',
-  title: 'Development Tools',
-  note: 'Workflow',
-  items: ['Git', 'GitHub', 'Maven', 'Postman', 'IntelliJ IDEA', 'VS Code']
-}];
+  {
+    id: 'frontend',
+    title: 'Frontend',
+    note: 'User interface layer',
+    items: ['React.js', 'JavaScript', 'HTML5', 'CSS3', 'Bootstrap', 'Tailwind CSS']
+  },
+  {
+    id: 'backend',
+    title: 'Backend',
+    note: 'Application and business logic',
+    items: ['Java', 'Spring Boot', 'Spring Security', 'Microservices', 'REST APIs', 'Hibernate/JPA', 'OpenFeign']
+  },
+  {
+    id: 'database',
+    title: 'Database',
+    note: 'Data persistence layer',
+    items: ['MySQL', 'PostgreSQL']
+  },
+  {
+    id: 'tools',
+    title: 'Development & Deployment',
+    note: 'Development workflow',
+    items: ['Docker', 'Docker Compose', 'Git', 'GitHub', 'Maven', 'Postman', 'IntelliJ IDEA', 'VS Code']
+  }
+];
