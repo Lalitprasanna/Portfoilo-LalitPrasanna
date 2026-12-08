@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-
+import { ProblemSolving } from './components/ProblemSolving';
 import { navSections, seo } from './data/personal';
 import { useActiveSection } from './hooks/useActiveSection';
 
@@ -81,6 +81,7 @@ export function App() {
         <Skills />
         <Experience />
         <Projects />
+        <ProblemSolving />
         <StackVisualization />
         <CoreConcepts />
         <Education />
